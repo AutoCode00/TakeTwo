@@ -1,0 +1,17 @@
+name = "taketwo"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+MODEL = "claude-opus-5-6"
+# Comma-separated origins allowed to call the Worker from a browser. Add your custom domain.
+ALLOWED_ORIGINS = "https://autocode00.github.io,http://localhost:5173"
+
+# 12 AI calls per IP per minute
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2677"
+simple = { limit = 12, period = 60 }
+
+# Secret, never in this file: npx wrangler secret put ANTHROPIC_API_KEY
